@@ -1,7 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, Output, EventEmitter } from '@angular/core';
 import { navbarData } from './nav-data';
 import { RouterModule } from '@angular/router';
 import { NgClass } from '@angular/common';
+
+interface SidenavToggle {
+  screenWidth: number;
+  collapsed: boolean;
+}
 
 @Component({
   selector: 'app-sidenav',
@@ -9,7 +14,21 @@ import { NgClass } from '@angular/common';
   styleUrl: './sidenav.css',
   imports: [RouterModule, NgClass]
 })
+
 export class Sidenav {
-  collapsed = false;
+  @Output() onToggleSideNav: EventEmitter<SidenavToggle> = new EventEmitter();
+  collapsed = true;
+  screenWidth = 0;
   navData = navbarData;
+
+  toggleCollapse(): void {
+    this.collapsed = !this.collapsed;
+    this.onToggleSideNav.emit({collapsed: this.collapsed, screenWidth: this.screenWidth})
+  }
+
+  closeSidenav(): void {
+    this.collapsed = false;
+    this.onToggleSideNav.emit({collapsed: this.collapsed, screenWidth: this.screenWidth})
+
+  }
 }

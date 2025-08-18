@@ -1,4 +1,6 @@
-
-
 <router-outlet />
-<app-sidenav></app-sidenav>
+<app-sidenav (onToggleSideNav)="onToggleSideNav($event)"></app-sidenav>
+<!--<app-body>
+    [collapsed]="isSideNavCollaped"
+    [screenWidth]="screenWidth"
+</app-body> -->

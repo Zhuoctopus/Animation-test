@@ -10,7 +10,7 @@ interface SidenavToggle {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Sidenav, Body],
+  imports: [RouterOutlet, Sidenav],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
